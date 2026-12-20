@@ -5,6 +5,9 @@ on:
     branches: [ci-build]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -60,3 +63,14 @@ jobs:
             app/build/outputs/apk/debug/*.apk
             engine-version.txt
           if-no-files-found: error
+
+      - name: Publish prerelease asset for device install
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK=$(find app/build/outputs -name '*.apk' | head -1)
+          cp "$APK" dsh-cc-debug.apk
+          gh release delete ci-debug --yes --cleanup-tag || true
+          gh release create ci-debug dsh-cc-debug.apk engine-version.txt \
+            --prerelease --title "DSH CC CI debug" \
+            --notes "CI debug build ${{ github.sha }} engine 0.2.2-rc.5 package io.github.chirongsheng57.dsh"
