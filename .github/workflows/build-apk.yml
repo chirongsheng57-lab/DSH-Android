@@ -46,6 +46,18 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
+      - name: Re-sign APK v1+v2+v3 (ColorOS installer rejects v2-only)
+        run: |
+          APK=$(find app/build/outputs -name '*.apk' | head -1)
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
+          keytool -genkeypair -keystore /tmp/dshcc.keystore -storepass dshccpass -keypass dshccpass \
+            -alias dshcc -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=DSH CC"
+          "$APKSIGNER" sign --ks /tmp/dshcc.keystore --ks-pass pass:dshccpass --key-pass pass:dshccpass \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+            --out /tmp/dsh-cc-signed.apk "$APK"
+          cp /tmp/dsh-cc-signed.apk "$APK"
+          "$APKSIGNER" verify --verbose "$APK" | grep -E "Verified using|v1 scheme|v2 scheme|v3 scheme"
+
       - name: Show APK and verify package
         run: |
           find app/build/outputs -name '*.apk' -exec ls -lh {} \;
