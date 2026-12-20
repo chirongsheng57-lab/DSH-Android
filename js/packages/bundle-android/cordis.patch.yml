@@ -101,12 +101,11 @@
   disabled: true
 - id: workspace-dependencies
   disabled: true
-# Desktop-host rows dsh-sdk-app mounts: the browser RPC transport and uploads (`connection` would
-# also serve its /api on android-account's loopback login server), the workspace registry, @-mention
+# Desktop-host rows dsh-sdk-app mounts: uploads, the workspace registry, @-mention
 # file indexes, and file cards (`present` + its link guidance: the app shows neither presented
 # files nor links to its private files).
-- id: connection
-  disabled: true
+# `connection` stays enabled (fork change): dsh-im injects it, and its /api routes mount on
+# android-account's loopback server, which only listens on 127.0.0.1 during sign-in.
 - id: file-upload
   disabled: true
 - id: workspace

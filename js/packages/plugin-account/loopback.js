@@ -112,6 +112,7 @@ function adoptCallbackResponse(res, render) {
 export function createLoopbackServer({ locale, scheme, appPackage, onComplete, log }) {
   const exact = new Map()
   const prefixes = new Map()
+  const upgrades = new Map()
   let server
   let listening
 
@@ -145,6 +146,14 @@ export function createLoopbackServer({ locale, scheme, appPackage, onComplete, l
       table.set(r.path, r)
       return () => { if (table.get(r.path) === r) table.delete(r.path) }
     },
+    // Fork change: dsh-api-gateway registers its remote-stream mux upgrade route
+    // once `connection` is enabled; mirror host-webserver semantics (exact-path
+    // match, duplicate throws, unmatched upgrades destroyed in listen()).
+    registerUpgrade(r) {
+      if (upgrades.has(r.path)) throw new Error(`loopback: duplicate upgrade route "${r.path}"`)
+      upgrades.set(r.path, r)
+      return () => { if (upgrades.get(r.path) === r) upgrades.delete(r.path) }
+    },
     get port() { return server?.address()?.port },
     get origin() {
       const port = server?.address()?.port
@@ -159,6 +168,16 @@ export function createLoopbackServer({ locale, scheme, appPackage, onComplete, l
             if (res.headersSent) res.destroy()
             else res.writeHead(500).end()
           })
+        })
+        server.on('upgrade', (req, socket, head) => {
+          let pathname
+          try { pathname = new URL(req.url ?? '/', 'http://127.0.0.1').pathname } catch { socket.destroy(); return }
+          const r = upgrades.get(pathname)
+          if (r === undefined) { socket.destroy(); return }
+          try { r.handler(req, socket, head) } catch (error) {
+            log?.(`upgrade handler failed: ${error?.message ?? error}`)
+            socket.destroy()
+          }
         })
         server.once('error', reject)
         server.listen(0, '127.0.0.1', () => {
