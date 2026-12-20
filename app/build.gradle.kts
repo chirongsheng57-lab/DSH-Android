@@ -36,6 +36,12 @@ android {
     // Without them a release build falls back to the debug key.
     val signingProp = { k: String -> providers.gradleProperty("dsh.signing.$k").orNull }
     signingConfigs {
+        getByName("debug") {
+            // ColorOS installer rejects v2-only APKs as parse errors; ship v1+v2+v3 like release.
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
         if (signingProp("storeFile") != null) create("release") {
             storeFile = file(signingProp("storeFile")!!)
             storePassword = signingProp("storePassword")
