@@ -36,18 +36,18 @@ class SignInRoutingTest {
     }
 
     @Test fun `the completion link is the callback, directly or as an intent URL`() {
-        assertEquals(WebNav.Returned, route("dsh-android://account/login?result=ok"))
+        assertEquals(WebNav.Returned, route("dsh-cc://account/login?result=ok"))
         assertEquals(WebNav.Returned, route("DSH-Android://account/login?result=failed"))
         assertEquals(WebNav.Returned, route("intent://account/login?result=ok#Intent;scheme=dsh-android;package=io.github.jackwener.dsh;end"))
         assertEquals(WebNav.Returned, route("intent://account/login?result=cancelled#Intent;scheme=dsh-android;end"))
-        assertEquals(WebNav.Drop, route("dsh-android://settings/x"))
+        assertEquals(WebNav.Drop, route("dsh-cc://settings/x"))
         assertEquals(WebNav.Drop, route("intent://settings/x#Intent;scheme=dsh-android;end"))
         assertEquals(WebNav.Drop, route("file:///etc/hosts"))
         assertEquals(WebNav.Drop, route("content://com.example/secret"))
         assertEquals(WebNav.Drop, route("android-app://com.example"))
         assertEquals(WebNav.Drop, route("intent://etc/hosts#Intent;scheme=file;end"))
         assertEquals(WebNav.Drop, route("intent://com.example/a#Intent;scheme=content;end"))
-        assertTrue(SignInRouting.isCallback(Uri.parse("dsh-android://account/login?result=ok")))
+        assertTrue(SignInRouting.isCallback(Uri.parse("dsh-cc://account/login?result=ok")))
         assertFalse(SignInRouting.isCallback(Uri.parse("https://account/login")))
         assertFalse(SignInRouting.isCallback(null))
     }

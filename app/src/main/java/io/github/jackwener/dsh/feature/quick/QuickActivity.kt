@@ -274,7 +274,7 @@ class QuickActivity : ComponentActivity() {
         const val EXTRA_SCREEN = "screen"
         /** Open listening (floating ball long-press). */
         const val EXTRA_VOICE = "voice"
-        const val ACTION_RUN_TASK = "io.github.jackwener.dsh.RUN_TASK"
+        const val ACTION_RUN_TASK = "io.github.chirongsheng57.dsh.RUN_TASK"
         const val EXTRA_TASK = "task"
         /** Open this panel conversation (the floating ball while a run started here goes on). */
         const val EXTRA_SESSION = "session"

@@ -29,7 +29,7 @@ internal enum class WebNav {
  * (#13, #49: Google answers 400 malformed).
  */
 internal object SignInRouting {
-    const val APP_SCHEME = "dsh-android"
+    const val APP_SCHEME = "dsh-cc"
     private const val APP_HOST = "account"
 
     /** The engine's completion link `dsh-android://account/login?result=…` (the scheme is case-insensitive). */

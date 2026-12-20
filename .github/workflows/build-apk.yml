@@ -21,13 +21,13 @@ jobs:
         with:
           node-version: '24'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install Android platform 37.2
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --list 2>/dev/null | grep -E 'platforms;android-37' || true
-          sdkmanager "platforms;android-37.2" || sdkmanager "platforms;android-37"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --list 2>/dev/null | grep -E 'platforms;android-37' || true
+          "$SDKMANAGER" "platforms;android-37.2" || "$SDKMANAGER" "platforms;android-37"
 
       - name: Fetch prebuilt native libs
         env:
@@ -43,10 +43,15 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
 
-      - name: Show APK
+      - name: Show APK and verify package
         run: |
           find app/build/outputs -name '*.apk' -exec ls -lh {} \;
           cp toolchains/out/engine/engine-version.txt engine-version.txt
+          APK=$(find app/build/outputs -name '*.apk' | head -1)
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort | tail -1)
+          "$AAPT" dump badging "$APK" | head -5
+          "$AAPT" dump badging "$APK" | grep -q "package: name='io.github.chirongsheng57.dsh'" && echo "PACKAGE_OK io.github.chirongsheng57.dsh"
+          "$AAPT" dump badging "$APK" | grep "application-label"
 
       - uses: actions/upload-artifact@v4
         with:

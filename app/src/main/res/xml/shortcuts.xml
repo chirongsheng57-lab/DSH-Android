@@ -10,8 +10,8 @@
         android:shortcutShortLabel="@string/shortcut_new_short"
         android:shortcutLongLabel="@string/shortcut_new_long">
         <intent
-            android:action="io.github.jackwener.dsh.shortcut.NEW_SESSION"
-            android:targetPackage="io.github.jackwener.dsh"
+            android:action="io.github.chirongsheng57.dsh.shortcut.NEW_SESSION"
+            android:targetPackage="io.github.chirongsheng57.dsh"
             android:targetClass="io.github.jackwener.dsh.feature.quick.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -21,8 +21,8 @@
         android:shortcutShortLabel="@string/shortcut_voice_short"
         android:shortcutLongLabel="@string/shortcut_voice_long">
         <intent
-            android:action="io.github.jackwener.dsh.shortcut.VOICE"
-            android:targetPackage="io.github.jackwener.dsh"
+            android:action="io.github.chirongsheng57.dsh.shortcut.VOICE"
+            android:targetPackage="io.github.chirongsheng57.dsh"
             android:targetClass="io.github.jackwener.dsh.feature.quick.ShortcutActivity" />
     </shortcut>
     <shortcut
@@ -32,8 +32,8 @@
         android:shortcutShortLabel="@string/shortcut_screen_short"
         android:shortcutLongLabel="@string/shortcut_screen_long">
         <intent
-            android:action="io.github.jackwener.dsh.shortcut.SEND_SCREEN"
-            android:targetPackage="io.github.jackwener.dsh"
+            android:action="io.github.chirongsheng57.dsh.shortcut.SEND_SCREEN"
+            android:targetPackage="io.github.chirongsheng57.dsh"
             android:targetClass="io.github.jackwener.dsh.feature.quick.ShortcutActivity" />
     </shortcut>
 </shortcuts>

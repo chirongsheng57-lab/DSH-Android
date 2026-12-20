@@ -48,7 +48,7 @@ class BrowserSignInTest {
         assertNull(repo.page.value)
         val url = withTimeout(1000) { repo.browserRequests.first() }
         assertTrue(url.startsWith(authorize) && "theme=" in url)
-        // dsh-android://account/login?result=ok via MainActivity: nothing to close, state already known.
+        // dsh-cc://account/login?result=ok via MainActivity: nothing to close, state already known.
         repo.onSignInReturned()
         assertNull(repo.page.value)
         // The engine's stream settles the attempt (here: given up in the browser).

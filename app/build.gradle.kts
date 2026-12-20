@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.jackwener.dsh"
+        applicationId = "io.github.chirongsheng57.dsh"
         minSdk = 29
         targetSdk = 36
         versionCode = 29

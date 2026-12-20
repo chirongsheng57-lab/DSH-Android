@@ -53,9 +53,9 @@ class ShortcutActivity : Activity() {
     }
 
     companion object {
-        const val ACTION_NEW = "io.github.jackwener.dsh.shortcut.NEW_SESSION"
-        const val ACTION_VOICE = "io.github.jackwener.dsh.shortcut.VOICE"
-        const val ACTION_SCREEN = "io.github.jackwener.dsh.shortcut.SEND_SCREEN"
+        const val ACTION_NEW = "io.github.chirongsheng57.dsh.shortcut.NEW_SESSION"
+        const val ACTION_VOICE = "io.github.chirongsheng57.dsh.shortcut.VOICE"
+        const val ACTION_SCREEN = "io.github.chirongsheng57.dsh.shortcut.SEND_SCREEN"
 
         /** Action → android:shortcutId in res/xml/shortcuts.xml. */
         val SHORTCUT_IDS = mapOf(ACTION_NEW to "new_session", ACTION_VOICE to "voice_task", ACTION_SCREEN to "send_screen")
