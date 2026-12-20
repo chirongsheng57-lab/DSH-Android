@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url'
 
 /** Services dsh's web/desktop compositions mount and the android composition does not. */
 export const ANDROID_UNAVAILABLE_SERVICES = Object.freeze([
-  'sessionController', 'workspaceRegistry', 'webServer', 'webserver', 'modules', 'jobController',
+  // Fork change: sessionController/workspaceRegistry/webServer are provided by
+  // the android composition now (api controllers + workspace row + loopback).
+  'webserver', 'modules', 'jobController',
   'terminalController', 'workspaceFiles', 'directoryPicker', 'pluginInventory', 'webStartup', 'settingsController',
   'fileUploads',
 ])

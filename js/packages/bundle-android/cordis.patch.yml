@@ -104,12 +104,17 @@
 # Desktop-host rows dsh-sdk-app mounts: uploads, the workspace registry, @-mention
 # file indexes, and file cards (`present` + its link guidance: the app shows neither presented
 # files nor links to its private files).
-# `connection` stays enabled (fork change): dsh-im injects it, and its /api routes mount on
-# android-account's loopback server, which only listens on 127.0.0.1 during sign-in.
-- id: file-upload
-  disabled: true
-- id: workspace
-  disabled: true
+# Fork change (dsh-im): `connection` stays enabled and its /api routes mount on
+# android-account's loopback server, which now listens on 127.0.0.1 from engine
+# start. dsh-im's channel activation additionally waits on the web-composition
+# session/workspace controllers, so `workspace` and `file-upload` stay enabled
+# and the two api controllers are inserted below (verified on device 2026-12-20:
+# Weixin QR provisioning connected through this composition).
+- insert:
+    - id: api-session-controller
+      name: '@deepseek-ai/dsh-api-session-controller'
+    - id: api-workspace-controller
+      name: '@deepseek-ai/dsh-api-workspace-controller'
 - id: file-reference-local
   disabled: true
 - id: present

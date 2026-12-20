@@ -79,6 +79,13 @@ export function apply(ctx, config = {}) {
   })
   ctx.provide('webServer', loopback)
   ctx.effect(() => () => loopback.close(), 'android-account: loopback server')
+  // Fork change: listen from engine start, not only during sign-in, so
+  // connection's /api routes (e.g. dsh-im management RPC) are reachable on
+  // 127.0.0.1 whenever the engine runs. Browser auth still gates /api.
+  loopback.listen().then(
+    origin => log('info', `loopback server on ${origin}`),
+    error => log('warn', `loopback listen failed: ${error?.message ?? error}`),
+  )
 
   // ── 2. SDK methods ─────────────────────────────────────────────────────────
   const details = async (client) => {
