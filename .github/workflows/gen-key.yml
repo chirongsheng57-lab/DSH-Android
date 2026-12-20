@@ -1,5 +1,9 @@
 name: Generate fixed signing key (one-off)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci-build]
+    paths: ['.github/workflows/gen-key.yml']
 permissions:
   contents: write
 jobs:
