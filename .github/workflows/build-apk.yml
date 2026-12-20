@@ -35,7 +35,12 @@ jobs:
       - name: Fetch prebuilt native libs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: native/prebuilt.sh fetch
+        # prebuilt.sh defaults WORK to ../toolchains (outside checkout), but Gradle
+        # reads jniLibs from $PWD/toolchains/out/jniLibs; align them or libnode etc.
+        # silently miss the APK and the engine dies with UnsatisfiedLinkError.
+        run: |
+          WORK="$PWD/toolchains" native/prebuilt.sh fetch
+          ls -lh toolchains/out/jniLibs/arm64-v8a/
 
       - name: Build engine bundle
         run: |
@@ -74,6 +79,9 @@ jobs:
           "$AAPT" dump badging "$APK" | head -5
           "$AAPT" dump badging "$APK" | grep -q "package: name='io.github.chirongsheng57.dsh'" && echo "PACKAGE_OK io.github.chirongsheng57.dsh"
           "$AAPT" dump badging "$APK" | grep "application-label"
+          for lib in libnode.so libdshengine.so libc++_shared.so libdshnode.so; do
+            unzip -l "$APK" | grep -q "lib/arm64-v8a/$lib" && echo "LIB_OK $lib" || { echo "LIB_MISSING $lib"; exit 1; }
+          done
 
       - uses: actions/upload-artifact@v4
         with:
